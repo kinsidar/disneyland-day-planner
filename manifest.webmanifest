@@ -1,0 +1,15 @@
+{
+  "name": "Disneyland Day Planner",
+  "short_name": "DL Planner",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c111d",
+  "theme_color": "#0c111d",
+  "icons": [
+    {
+      "src": "img/s-castle.jpg",
+      "sizes": "400x400",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DL Day Planner">
+<meta name="theme-color" content="#0c111d">
+<meta name="description" content="Open-source, phone-first Disneyland & Disney California Adventure visual pick list, GPS walking route map, and conflict-aware day scheduler.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/jpeg" href="img/s-castle.jpg">
+<link rel="apple-touch-icon" href="img/s-castle.jpg">
+<link rel="stylesheet" href="assets/styles.css">
+<title>Disneyland Day Planner — Pick List, Interactive Map &amp; Schedule</title>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>✨ Disneyland Day Planner</h1>
+        <div class="sub" id="seasonSub">Disneyland &amp; DCA · 245 verified photos · Pick items → Auto Map &amp; Schedule</div>
+      </div>
+      <div class="hero-actions">
+        <button class="pill-btn" id="sampleBtn" type="button" title="Load a sample 25-item Park Hopper trip">🎲 Sample Trip</button>
+        <a class="pill-btn gold" href="https://github.com/kinsidar/disneyland-day-planner" target="_blank" rel="noopener">★ GitHub</a>
+      </div>
+    </div>
+
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeBrowseBtn" type="button">
+        ✨ Pick List <span class="mode-badge" id="modePickBadge">0</span>
+      </button>
+      <button class="mode-btn" id="modePlanBtn" type="button">
+        🗺️ My Map &amp; Schedule
+      </button>
+    </div>
+
+    <div class="controls" id="browseControls">
+      <div class="search-row">
+        <input id="search" class="search" type="search" placeholder="Search rides, food, shows, lands..." autocomplete="off">
+        <select id="parkFilter" class="select" aria-label="Filter by park">
+          <option value="all">Both Parks</option>
+          <option value="DL">Disneyland</option>
+          <option value="DCA">DCA</option>
+          <option value="Resort">Hotels / Both</option>
+        </select>
+        <select id="seasonFilter" class="select" aria-label="Filter by season">
+          <option value="all">All Seasons</option>
+          <option value="year-round">Year-Round</option>
+          <option value="holidays">Seasonal (Holidays)</option>
+        </select>
+        <select id="flagFilter" class="select" aria-label="Filter by perk">
+          <option value="all">All Perks</option>
+          <option value="singleRider">Single Rider</option>
+          <option value="mobileOrder">Mobile Order</option>
+          <option value="walkUpOrRes">Walk-Up / Res</option>
+        </select>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- MODE 1: PICK LIST -->
+  <section id="browseView">
+    <div class="status-bar">
+      <span id="showingCount">Loading catalog…</span>
+      <span>Tap cards to pick · Tap 🔍 for credit &amp; GPS pin</span>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- MODE 2: DYNAMIC MAP & SCHEDULE -->
+  <section id="planView" class="hidden">
+    <div class="empty-box hidden" id="planEmpty">
+      <h3>Your map &amp; schedule is waiting for picks!</h3>
+      <p>Tap rides, food, shows, and extras in the Pick List — or load a sample 25-item Park Hopper day to see the interactive route map and conflict-aware scheduler in action.</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary gold" id="emptySampleBtn" type="button">🎲 Load Sample Trip</button>
+        <button class="btn-ghost" id="emptyBrowseBtn" type="button">← Browse Pick List</button>
+      </div>
+    </div>
+
+    <div id="planContent" class="hidden">
+      <div class="settings-card">
+        <div class="settings-head">
+          <h2>Trip Settings</h2>
+          <div class="hero-actions">
+            <button class="pill-btn green" id="sharePlanBtn" type="button">🔗 Copy Shareable Link</button>
+            <button class="pill-btn" id="copyMdBtn" type="button">📋 Export Markdown</button>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="setDate">Visit Date</label>
+            <input id="setDate" type="date">
+          </div>
+          <div class="field">
+            <label for="setMode">Park Strategy</label>
+            <select id="setMode">
+              <option value="dca-first">DCA First → Disneyland</option>
+              <option value="dl-first">Disneyland First → DCA</option>
+              <option value="dl-only">Disneyland Park Only</option>
+              <option value="dca-only">DCA Only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setArrive">Arrival Time</label>
+            <select id="setArrive">
+              <option value="08:00">8:00 AM (Rope Drop)</option>
+              <option value="09:00">9:00 AM</option>
+              <option value="09:30">9:30 AM</option>
+              <option value="10:30">10:30 AM</option>
+              <option value="12:00">12:00 PM</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setDlClose">Disneyland Close</label>
+            <select id="setDlClose">
+              <option value="22:00">10:00 PM</option>
+              <option value="23:00">11:00 PM</option>
+              <option value="24:00">12:00 AM (Midnight)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setDcaClose">DCA Close</label>
+            <select id="setDcaClose">
+              <option value="21:00">9:00 PM</option>
+              <option value="22:00">10:00 PM</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="alerts" id="planAlerts"></div>
+
+      <div class="prog-wrap">
+        <div class="prog-head">
+          <span>Day Progress (tap any item below to check off)</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="progText">0 / 0 done</span>
+            <button class="pill-btn" id="resetDoneBtn" type="button" style="padding:2px 8px;font-size:11px;">Reset</button>
+          </div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+
+      <section class="map-panel" id="mapSection">
+        <div class="map-toolbar">
+          <div class="map-btns">
+            <button class="mbtn active" data-zoom="all" type="button">Whole Resort</button>
+            <button class="mbtn" data-zoom="dca" type="button">DCA</button>
+            <button class="mbtn" data-zoom="dl" type="button">Disneyland</button>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:#60a5fa"></i>Rides</span>
+            <span><i class="dot" style="background:#f5c451"></i>Food</span>
+            <span><i class="dot" style="background:#f472b6"></i>Shows</span>
+            <span><i class="dot" style="background:#a78bfa"></i>Extras</span>
+          </div>
+        </div>
+        <div class="map-stage">
+          <svg id="resortSvg" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Disneyland Resort Route Map"></svg>
+        </div>
+        <div class="map-inspector" id="mapInspector">
+          <img id="miImg" src="" alt="">
+          <div class="mi-info">
+            <div class="mi-title" id="miTitle"></div>
+            <div class="mi-loc" id="miLoc"></div>
+            <div class="mi-tip" id="miTip"></div>
+            <div class="mi-actions">
+              <button class="pill-btn gold" id="miToggleBtn" type="button">✓ Mark Done</button>
+              <a class="pill-btn" id="miGmaps" href="#" target="_blank" rel="noopener">📍 Google Maps</a>
+              <button class="pill-btn" id="miJumpBtn" type="button">↓ Jump to Stop</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scheduleSection"></section>
+
+      <div class="footer-note">
+        Double-check live wait times, ride refurbishments &amp; showtimes in the official Disneyland App.
+        Want your AI coding agent to refresh this database for a new season? See <a href="https://github.com/kinsidar/disneyland-day-planner/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Sticky Bottom Dock (Pick List Mode) -->
+<div class="dock" id="browseDock">
+  <div class="dock-inner">
+    <div class="dock-count"><span id="pickCount">0</span> / <em id="totalCount" style="font-style:normal;">245</em> picked</div>
+    <div class="dock-actions">
+      <button id="clearBtn" class="btn-ghost" type="button">Clear</button>
+      <button id="exportBtn" class="btn-ghost" type="button" disabled>Copy Picks</button>
+      <button id="buildPlanBtn" class="btn-primary gold" type="button" disabled>🗺️ Build Plan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="modal-bg" id="photoModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="mTitle"></h2>
+        <div class="sub" id="mWhere" style="color:var(--muted);font-size:12px;margin-top:2px;"></div>
+      </div>
+      <button class="close-x" id="mClose" aria-label="Close">✕</button>
+    </div>
+    <img id="mImg" class="modal-img" alt="">
+    <div class="credit-box" id="mCredit"></div>
+  </div>
+</div>
+
+<!-- Export / Copy Modal -->
+<div class="modal-bg" id="picksModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="exportTitle">Your Picks</h2>
+      <button class="close-x" id="pClose" aria-label="Close">✕</button>
+    </div>
+    <pre class="itin-pre" id="picksText"></pre>
+    <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end;">
+      <button class="btn-primary" id="copyPicksBtn" type="button">Copy to Clipboard</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
