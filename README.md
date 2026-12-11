@@ -1,9 +1,9 @@
-# ✨ Disneyland Day Planner
+# ✨ Disneyland & California Adventure Day Planner (Anaheim / LA, CA)
 
 [![Validate & Deploy](https://github.com/kinsidar/disneyland-day-planner/actions/workflows/validate-and-deploy.yml/badge.svg)](https://github.com/kinsidar/disneyland-day-planner/actions/workflows/validate-and-deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-An open-source, phone-first **Disneyland Park & Disney California Adventure** visual pick list, GPS walking-route map, and conflict-aware day scheduler — built with zero runtime dependencies and designed so **anyone (or their AI coding agent) can fork and keep the park database fresh every season**.
+An open-source, phone-first visual pick list, GPS walking-route map, and conflict-aware day scheduler for **Disneyland Park & Disney California Adventure (DCA)** in **Anaheim / Greater Los Angeles, California** *(not Walt Disney World in Florida — though you can easily fork it for WDW, Tokyo, or Paris using `AGENTS.md`!)*. Built with zero runtime dependencies and designed so **anyone (or their AI coding agent) can fork and keep the park database fresh every season**.
 
 👉 **Live Web App (try it on your phone):** **https://kinsidar.github.io/disneyland-day-planner/**
 
